@@ -34,6 +34,9 @@ management:  # ✅ Correct - top level
     web:
       exposure:
         include: "*"
+  tracing:
+    sampling:
+      probability: 1.0
 
 eureka:
   instance:

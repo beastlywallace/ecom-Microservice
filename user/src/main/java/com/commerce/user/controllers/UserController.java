@@ -4,6 +4,7 @@ import com.commerce.user.dto.UserRequest;
 import com.commerce.user.dto.UserResponse;
 import com.commerce.user.services.UserService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/users")
+@Slf4j
 public class UserController {
     private final UserService userService;
 
@@ -25,6 +27,7 @@ public class UserController {
 
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable String id){
+       log.info("Request received for user {}", id);
         return userService.fetchAUser(id).
                 map(ResponseEntity::ok).
                 orElseGet(()-> ResponseEntity.notFound().build());

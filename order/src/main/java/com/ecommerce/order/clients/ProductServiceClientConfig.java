@@ -13,14 +13,10 @@ import java.util.Optional;
 @Configuration
 public class ProductServiceClientConfig {
 
-    @Bean
-    @LoadBalanced
-    public RestClient.Builder restClientBuilder() {
-        return RestClient.builder();
-    }
+
 
     @Bean
-    public ProductServiceClient restClientInterface(RestClient.Builder restClientBuilder) {
+    public ProductServiceClient productServiceClient(RestClient.Builder restClientBuilder) {
         RestClient restClient = restClientBuilder
                 .baseUrl("http://product-service")
                 .defaultStatusHandler(HttpStatusCode::is4xxClientError,

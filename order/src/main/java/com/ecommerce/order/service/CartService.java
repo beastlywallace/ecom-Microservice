@@ -1,8 +1,10 @@
 package com.ecommerce.order.service;
 
 import com.ecommerce.order.clients.ProductServiceClient;
+import com.ecommerce.order.clients.UserServiceClient;
 import com.ecommerce.order.dto.CartItemRequest;
 import com.ecommerce.order.dto.ProductResponse;
+import com.ecommerce.order.dto.UserResponse;
 import com.ecommerce.order.model.CartItem;
 
 import com.ecommerce.order.repository.CartItemRepository;
@@ -22,19 +24,25 @@ import java.util.List;
 public class CartService {
     private final CartItemRepository cartItemRepository;
     private final ProductServiceClient productServiceClient;
+    private final UserServiceClient userServiceClient;
 
     public boolean addToCart(String userId, CartItemRequest request) {
         // Look for product
         ProductResponse productResponse;
         try {
             productResponse = productServiceClient.getProductDetails(request.getProductId());
+            if (productResponse == null
+                    || productResponse.getStockQuantity() == null
+                    || productResponse.getStockQuantity() < request.getQuantity())
+                return false;
+
+            UserResponse userResponse = userServiceClient.getUsersDetails(userId);
+            if(userResponse == null)
+                return false;
         } catch (RestClientException e) {
             return false;
         }
-        if (productResponse == null
-                || productResponse.getStockQuantity() == null
-                || productResponse.getStockQuantity() < request.getQuantity())
-            return false;
+
         if (userId != null) userId = userId.trim();
         String productId = request.getProductId() != null ? request.getProductId().trim() : null;
 
