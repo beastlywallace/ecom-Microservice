@@ -37,6 +37,8 @@ management:  # ✅ Correct - top level
   tracing:
     sampling:
       probability: 1.0
+    propagation:
+      type: b3
 
 eureka:
   instance:

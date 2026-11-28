@@ -4,31 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dad50abb-03f8-4b2d-9af3-c5218fe140d4" name="Changes" comment="Validate Product via Product Service on order">
-      <change afterPath="$PROJECT_DIR$/additional/evaluate-prometheus/docker-compose.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/additional/evaluate-prometheus/grafana/datasources/datasouces.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/additional/evaluate-prometheus/logging/alloy-local-config.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/additional/evaluate-prometheus/logging/loki-config.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/additional/evaluate-prometheus/prometheus/prometheus.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/clients/RestClientConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/clients/UserServiceClient.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/clients/UserServiceClientConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/dto/AddressDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/dto/UserResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/dto/UserRole.java" afterDir="false" />
+    <list default="true" id="dad50abb-03f8-4b2d-9af3-c5218fe140d4" name="Changes" comment="api gateway file">
+      <change afterPath="$PROJECT_DIR$/gateway/src/main/java/com/ecommerce/gateway/LoggingFilter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/configserver/src/main/resources/config/order-service.yml" beforeDir="false" afterPath="$PROJECT_DIR$/configserver/src/main/resources/config/order-service.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/configserver/src/main/resources/config/product-service.yml" beforeDir="false" afterPath="$PROJECT_DIR$/configserver/src/main/resources/config/product-service.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/configserver/src/main/resources/config/user-service.yml" beforeDir="false" afterPath="$PROJECT_DIR$/configserver/src/main/resources/config/user-service.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/order/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/order/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/clients/ProductServiceClientConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/clients/ProductServiceClientConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/service/CartService.java" beforeDir="false" afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/service/CartService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/product/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/product/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/user/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/src/main/java/com/commerce/user/controllers/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/user/src/main/java/com/commerce/user/controllers/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/user/src/main/resources/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,7 +50,7 @@
     <urls />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
+    <option name="selectedTabId" value="ProjectErrors" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4,
@@ -77,31 +61,32 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.ConfigServerApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.EurekaApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.OrderApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ProductApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.UserApplication.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.codeium.enabled&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/user/Documents/ecomMicroservice/additional&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.annotationProcessors&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.ApiGateway.executor": "Run",
+    "Application.ConfigServerApplication.executor": "Run",
+    "Application.EurekaApplication.executor": "Run",
+    "Application.OrderApplication.executor": "Run",
+    "Application.ProductApplication.executor": "Run",
+    "Application.UserApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.codeium.enabled": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/user/Documents/ecomMicroservice/additional",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "reference.projectsettings.compiler.annotationProcessors"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/additional" />
@@ -125,6 +110,25 @@
     </option>
   </component>
   <component name="RunManager" selected="Application.UserApplication">
+    <configuration name="ApiGateway" type="Application" factoryName="Application">
+      <option name="ALTERNATIVE_JRE_PATH" value="21" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <option name="MAIN_CLASS_NAME" value="com.ecommerce.gateway.GatewayApplication" />
+      <module name="gateway" />
+      <extension name="net.ashald.envfile">
+        <option name="IS_ENABLED" value="false" />
+        <option name="IS_SUBST" value="false" />
+        <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+        <option name="IS_IGNORE_MISSING_FILES" value="false" />
+        <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+        <ENTRIES>
+          <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+        </ENTRIES>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="ConfigServerApplication" type="Application" factoryName="Application">
       <option name="ALTERNATIVE_JRE_PATH" value="21" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
@@ -242,6 +246,7 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="Application.ApiGateway" />
       <item itemvalue="Application.EurekaApplication" />
       <item itemvalue="Application.ConfigServerApplication" />
       <item itemvalue="Application.OrderApplication" />
@@ -250,9 +255,9 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.ProductApplication" />
         <item itemvalue="Application.OrderApplication" />
         <item itemvalue="Application.UserApplication" />
+        <item itemvalue="Application.ProductApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -289,7 +294,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794759902778</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="api gateway file">
+      <option name="closed" value="true" />
+      <created>1795815257908</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1795815257908</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -300,7 +313,8 @@
     <MESSAGE value="docker compose and microservice connection" />
     <MESSAGE value="externalise .env variables" />
     <MESSAGE value="Validate Product via Product Service on order" />
-    <option name="LAST_COMMIT_MESSAGE" value="Validate Product via Product Service on order" />
+    <MESSAGE value="api gateway file" />
+    <option name="LAST_COMMIT_MESSAGE" value="api gateway file" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
