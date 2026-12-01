@@ -7,9 +7,11 @@ import com.commerce.user.models.Address;
 import com.commerce.user.models.User;
 import com.commerce.user.repository.UserRepository;
 
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -21,6 +23,7 @@ public class UserService {
     private final UserRepository userRepository;
     private Long nextId =1L;
 
+    @CircuitBreaker(name="userServiceBreaker", fallbackMethod = "fetchAllUserFallback")
     public List<UserResponse> fetchAllUser(){
         return userRepository.findAll().stream()
                 .map(this::mapToUserResponse)
@@ -28,16 +31,19 @@ public class UserService {
 
     }
 
+    @CircuitBreaker(name="userServiceBreaker", fallbackMethod = "addUserFallback")
     public void addUser( UserRequest userRequest ){
                  User user= new User();
                  updateUserFromRequest( user, userRequest);
                  userRepository.save(user );
     }
 
+    @CircuitBreaker(name="userServiceBreaker", fallbackMethod = "fetchAUserFallback")
     public Optional<UserResponse> fetchAUser(String id) {
         return userRepository.findById(id)
                 .map(this::mapToUserResponse);
     }
+    @CircuitBreaker(name="userServiceBreaker", fallbackMethod = "updateUserFallback")
     public boolean updateUser(String id, UserRequest updatedUser){
         return userRepository.findById(id)
                 .map(existingUser-> {
@@ -87,6 +93,25 @@ public class UserService {
         }
         return response;
 
+    }
+
+    public List<UserResponse> fetchAllUserFallback(Exception exception) {
+        exception.printStackTrace();
+        return Collections.emptyList();
+    }
+
+    public void addUserFallback(UserRequest userRequest, Exception exception) {
+        exception.printStackTrace();
+    }
+
+    public Optional<UserResponse> fetchAUserFallback(String id, Exception exception) {
+        exception.printStackTrace();
+        return Optional.empty();
+    }
+
+    public boolean updateUserFallback(String id, UserRequest updatedUser, Exception exception) {
+        exception.printStackTrace();
+        return false;
     }
 }
 

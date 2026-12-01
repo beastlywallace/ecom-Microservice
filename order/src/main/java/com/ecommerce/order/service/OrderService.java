@@ -8,6 +8,7 @@ import com.ecommerce.order.model.OrderItem;
 import com.ecommerce.order.model.Order;
 
 import com.ecommerce.order.repository.OrderRepository;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +24,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
 
 
+    @CircuitBreaker(name="orderServiceBreaker", fallbackMethod = "createOrderFallback")
     public Optional<OrderResponse> createOrder(String userId) {
         //Validate for cart items
         List<CartItem> cartItems = cartService.getCart(userId);
@@ -78,5 +80,10 @@ public class OrderService {
                         ))).toList(),
                                 order.getCreatedAt()
         );
+    }
+
+    public Optional<OrderResponse> createOrderFallback(String userId, Exception exception) {
+        exception.printStackTrace();
+        return Optional.empty();
     }
 }

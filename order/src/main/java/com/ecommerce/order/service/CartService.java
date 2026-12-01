@@ -9,6 +9,7 @@ import com.ecommerce.order.model.CartItem;
 
 import com.ecommerce.order.repository.CartItemRepository;
 
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,7 @@ public class CartService {
     private final ProductServiceClient productServiceClient;
     private final UserServiceClient userServiceClient;
 
+    @CircuitBreaker(name="productService", fallbackMethod = "addToCartFallBack")
     public boolean addToCart(String userId, CartItemRequest request) {
         // Look for product
         ProductResponse productResponse;
@@ -68,6 +70,13 @@ public class CartService {
 
     }
 
+
+    public boolean addToCartFallBack(String userId, CartItemRequest request,
+                                     Exception exception){
+        exception.printStackTrace();
+        return false;
+    }
+    @CircuitBreaker(name="cartServiceBreaker", fallbackMethod = "deleteItemFromCartFallback")
     public boolean deleteItemFromCart(String userId, String productId) {
         if (userId != null) userId = userId.trim();
         if (productId != null) productId = productId.trim();
@@ -79,13 +88,29 @@ public class CartService {
         return false;
     }
 
+    @CircuitBreaker(name="cartServiceBreaker", fallbackMethod = "getCartFallback")
     public List<CartItem> getCart(String userId) {
         if (userId != null) userId = userId.trim();
         return cartItemRepository.findByUserId(userId);
     }
 
+    @CircuitBreaker(name="cartServiceBreaker", fallbackMethod = "clearCartFallback")
     public void clearCart(String userId) {
         if (userId != null) userId = userId.trim();
         cartItemRepository.deleteByUserId(userId);
+    }
+
+    public boolean deleteItemFromCartFallback(String userId, String productId, Exception exception) {
+        exception.printStackTrace();
+        return false;
+    }
+
+    public List<CartItem> getCartFallback(String userId, Exception exception) {
+        exception.printStackTrace();
+        return java.util.Collections.emptyList();
+    }
+
+    public void clearCartFallback(String userId, Exception exception) {
+        exception.printStackTrace();
     }
 }

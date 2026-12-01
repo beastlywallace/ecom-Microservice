@@ -9,7 +9,7 @@ import reactor.core.publisher.Mono;
 
 import org.slf4j.Logger;
 
-@Component
+//@Component
 public class LoggingFilter implements GlobalFilter {
     private static final Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
 

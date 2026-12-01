@@ -4,15 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dad50abb-03f8-4b2d-9af3-c5218fe140d4" name="Changes" comment="api gateway file">
-      <change afterPath="$PROJECT_DIR$/gateway/src/main/java/com/ecommerce/gateway/LoggingFilter.java" afterDir="false" />
+    <list default="true" id="dad50abb-03f8-4b2d-9af3-c5218fe140d4" name="Changes" comment="gateway circuit breaker">
+      <change afterPath="$PROJECT_DIR$/configserver/src/main/resources/config/gateway-service.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gateway/src/main/java/com/ecommerce/gateway/FallbackController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gateway/src/main/java/com/ecommerce/gateway/GatewayConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configserver/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/configserver/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/configserver/src/main/resources/config/order-service.yml" beforeDir="false" afterPath="$PROJECT_DIR$/configserver/src/main/resources/config/order-service.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/configserver/src/main/resources/config/product-service.yml" beforeDir="false" afterPath="$PROJECT_DIR$/configserver/src/main/resources/config/product-service.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/configserver/src/main/resources/config/user-service.yml" beforeDir="false" afterPath="$PROJECT_DIR$/configserver/src/main/resources/config/user-service.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/src/main/java/com/ecommerce/gateway/JwtAuthFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/main/java/com/ecommerce/gateway/JwtAuthFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/src/main/java/com/ecommerce/gateway/LoggingFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/main/java/com/ecommerce/gateway/LoggingFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/order/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/order/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/service/CartService.java" beforeDir="false" afterPath="$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/service/CartService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,19 +82,19 @@
     "com.codeium.enabled": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/user/Documents/ecomMicroservice/additional",
+    "last_opened_file_path": "/Users/user/Documents/ecomMicroservice/configserver/src/main/resources/config",
     "nodejs_package_manager_path": "npm",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "reference.projectsettings.compiler.annotationProcessors"
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/configserver/src/main/resources/config" />
       <recent name="$PROJECT_DIR$/additional" />
       <recent name="$PROJECT_DIR$/order" />
-      <recent name="$PROJECT_DIR$/configserver/src/main/resources/config" />
       <recent name="$PROJECT_DIR$" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -255,9 +258,9 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.ProductApplication" />
         <item itemvalue="Application.OrderApplication" />
         <item itemvalue="Application.UserApplication" />
-        <item itemvalue="Application.ProductApplication" />
       </list>
     </recent_temporary>
   </component>
@@ -302,7 +305,23 @@
       <option name="project" value="LOCAL" />
       <updated>1795815257908</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="jwt gateway">
+      <option name="closed" value="true" />
+      <created>1795864916920</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1795864916920</updated>
+    </task>
+    <task id="LOCAL-00006" summary="gateway circuit breaker">
+      <option name="closed" value="true" />
+      <created>1796134069827</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796134069827</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -314,7 +333,9 @@
     <MESSAGE value="externalise .env variables" />
     <MESSAGE value="Validate Product via Product Service on order" />
     <MESSAGE value="api gateway file" />
-    <option name="LAST_COMMIT_MESSAGE" value="api gateway file" />
+    <MESSAGE value="jwt gateway" />
+    <MESSAGE value="gateway circuit breaker" />
+    <option name="LAST_COMMIT_MESSAGE" value="gateway circuit breaker" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -328,6 +349,15 @@
           <url>file://$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/controllers/CartController.java</url>
           <line>23</line>
           <option name="timeStamp" value="3" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/order/src/main/java/com/ecommerce/order/service/CartService.java</url>
+          <line>94</line>
+          <properties class="com.ecommerce.order.service.CartService" method="clearCart">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="4" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
