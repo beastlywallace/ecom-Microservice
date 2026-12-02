@@ -9,6 +9,7 @@ import com.ecommerce.order.model.Order;
 
 import com.ecommerce.order.repository.OrderRepository;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +23,7 @@ import java.util.Optional;
 public class OrderService {
     private final CartService cartService;
     private final OrderRepository orderRepository;
+
 
 
     @CircuitBreaker(name="orderServiceBreaker", fallbackMethod = "createOrderFallback")

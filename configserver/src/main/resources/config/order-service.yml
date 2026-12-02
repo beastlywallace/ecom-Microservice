@@ -94,3 +94,23 @@ resilience4j:
         failureRateThreshold: 50
         automaticTransitionFromOpenToHalfOpenEnabled: true
         slidingWindowType: count_based
+  retry:
+    instances:
+      retryBreaker:
+        maxAttempts: 5
+        waitDuration: 500ms
+#        waitDuration: 500ms
+#        enableExponentialBackoff: true
+#        exponentialBackoffMultiplier: 2
+#        enableRandomizedWait: true
+#        randomizedWaitFactor: 0.5
+#        retryExceptions:
+#          - org.springframework.web.client.ResourceAccessException
+#          - org.springframework.web.reactive.function.client.WebClientRequestException
+#          - java.net.ConnectException
+#          - java.util.concurrent.TimeoutException
+#        ignoreExceptions:
+#          - org.springframework.web.client.HttpClientErrorException$BadRequest
+#          - org.springframework.web.client.HttpClientErrorException$NotFound
+#          - java.lang.IllegalArgumentException
+
